@@ -1,0 +1,29 @@
+// The configuration and key classes of WireGuard's Android tunnel library (tunnel/), for LineageOS for PCs: the
+// wg-quick file parser and writer (com.wireguard.config) and the keys with their Curve25519 (com.wireguard.crypto).
+// The network manager (packages/apps/PcNetwork) reads and writes tunnels with them; the tunnel itself is the
+// kernel's WireGuard, so the Go backend, the VpnService and the app under ui/ are not built.
+package {
+    default_applicable_licenses: ["external_wireguard-android_license"],
+}
+
+license {
+    name: "external_wireguard-android_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["COPYING"],
+}
+
+java_library {
+    name: "wireguard-config",
+    srcs: [
+        "tunnel/src/main/java/com/wireguard/config/*.java",
+        "tunnel/src/main/java/com/wireguard/crypto/*.java",
+        "tunnel/src/main/java/com/wireguard/util/*.java",
+    ],
+    sdk_version: "current",
+    // Annotations only; the app that uses this library brings them.
+    libs: [
+        "androidx.annotation_annotation",
+        "jsr305",
+    ],
+}
